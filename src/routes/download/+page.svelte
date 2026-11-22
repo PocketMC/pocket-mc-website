@@ -94,7 +94,7 @@
 						<Glyph name="package" size={16} />
 						<h3>Java & Runtimes</h3>
 					</div>
-					<p>No pre-installed Java needed. Pocket MC automatically provisions isolated Eclipse Adoptium OpenJDK (Java 8, 17, 21, 25) without modifying system PATH.</p>
+					<p>No pre-installed Java needed (Adoptium OpenJDK is auto-provisioned). PocketMC desktop requires .NET 8 Desktop Runtime and ASP.NET Core Runtime (x64).</p>
 				</div>
 
 				<div class="req-card">
@@ -111,6 +111,14 @@
 				<div class="faq-row">
 					<h3>Does Pocket MC require administrator privileges?</h3>
 					<p>No. Pocket MC installs strictly in user-space (<code>%LOCALAPPDATA%</code>) and runs without UAC elevation or administrator rights.</p>
+				</div>
+				<div class="faq-row">
+					<h3>Why does PocketMC ask for .NET or close immediately on startup?</h3>
+					<p>PocketMC uses .NET 8 and embeds an ASP.NET Core service for local and remote dashboard management. If Windows prompts for a missing runtime or PocketMC closes immediately, see our <a href="/faq#dotnet-runtime">.NET Runtime guide</a> and <a href="/faq#startup-troubleshooting">startup troubleshooting steps</a>.</p>
+				</div>
+				<div class="faq-row">
+					<h3>What if Windows SmartScreen or Smart App Control blocks the installer?</h3>
+					<p>SmartScreen warnings can be bypassed via <strong>More info › Run anyway</strong>. For Windows 11 Smart App Control, check our <a href="/faq#smart-app-control">Smart App Control guidance</a> and verify your download against official releases.</p>
 				</div>
 				<div class="faq-row">
 					<h3>How do updates work?</h3>

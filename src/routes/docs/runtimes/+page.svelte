@@ -97,3 +97,11 @@
 	The runtime contains required extensions (such as <code class="mono">pocketmine-chunkutils</code>, <code class="mono">curl</code>,
 	and <code class="mono">yaml</code>) configured for PM5. It runs entirely inside PocketMC's directory tree without adding PHP to your Windows PATH.
 </p>
+
+<h2 id="desktop-host-runtime">PocketMC Desktop Application (.NET 8)</h2>
+<p>
+	While Minecraft server instances run inside isolated Adoptium Java and PHP runtimes provisioned by PocketMC, the PocketMC Windows desktop application itself is built on .NET 8.
+</p>
+<p>
+	In framework-dependent installations, PocketMC requires both the .NET 8 Desktop Runtime (for the WPF interface) and the ASP.NET Core Runtime 8 (for the embedded Kestrel REST and WebSocket server). If Windows prompts that a framework is missing or if PocketMC closes on launch, consult the <a href="/faq#dotnet-runtime">.NET Runtime Troubleshooting FAQ</a>.
+</p>

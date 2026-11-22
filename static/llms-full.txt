@@ -277,8 +277,28 @@ Programmatic REST endpoints:
 14. **Will my server stay online if my Windows PC goes to sleep?**
     PocketMC includes native Windows power integration that automatically prevents your PC from entering sleep mode while any Minecraft server instance is actively running. Once all servers are stopped, standard Windows power saving behaviors resume immediately.
 
-15. **Why does Windows SmartScreen warn about an unknown publisher?**
-    The Windows builds are signed through community certificates. When SmartScreen appears on first run, click "More info" and then "Run anyway" to launch the installer. PocketMC is 100% free, open source, and auditable on GitHub.
+15. **Why does PocketMC still ask me to install .NET after installing .NET 8 Desktop Runtime?**
+    PocketMC for Windows is built with .NET 8. In framework-dependent releases, the application requires three distinct shared frameworks:
+    - `Microsoft.NETCore.App`: Core runtime execution engine and standard base class libraries.
+    - `Microsoft.WindowsDesktop.App`: Windows Presentation Foundation (WPF) desktop UI controls.
+    - `Microsoft.AspNetCore.App`: High-performance web server libraries powering PocketMC's embedded local REST API and remote dashboard pairing.
+    Installing only the .NET Desktop Runtime provides `Microsoft.NETCore.App` and `Microsoft.WindowsDesktop.App`, but leaves out `Microsoft.AspNetCore.App`. Because PocketMC integrates an embedded Kestrel web service, Windows displays a missing framework prompt. To resolve this, install the latest ASP.NET Core Runtime 8 (Windows x64) from https://dotnet.microsoft.com/en-us/download/dotnet/8.0. You do not need the exact 8.0.0 build; any newer servicing release satisfies the dependency. Run `dotnet --list-runtimes` to verify installed frameworks.
+
+16. **Why does Windows 11 Smart App Control block the PocketMC installer?**
+    Windows 11 Smart App Control (SAC) is an AI-powered security layer that blocks applications and binaries lacking verified digital signatures or established reputation in Microsoft's cloud catalog. Unlike SmartScreen (which offers a clickable "More info" override), Smart App Control blocks unverified software unconditionally at the OS level, with no standard per-app exception or whitelist. Because community open-source builds may not carry an expensive commercial EV certificate, Smart App Control flags the installer as untrusted. Ensure you download PocketMC exclusively from official GitHub Releases (https://github.com/PocketMC/pocket-mc-windows/releases) or the pocketmc.github.io website. Winget and portable ZIPs do not bypass SAC policy. Disabling SAC globally via Windows Security > App & browser control > Smart App Control settings is a security trade-off and may require a full Windows reinstallation to re-enable.
+
+17. **Why does Windows SmartScreen warn about an unknown publisher?**
+    Microsoft Defender SmartScreen displays a warning titled "Windows protected your PC" when launching newly published or less common executable files that have not yet accumulated cloud reputation. Unlike Windows 11 Smart App Control, SmartScreen allows you to proceed: click "More info" on the dialog banner, verify the application details, and select "Run anyway" to start the installer. PocketMC is 100% free and open-source under the MIT license, with full source code and release checksums publicly auditable on GitHub.
+
+18. **PocketMC won't open or closes immediately. How can I fix it?**
+    If PocketMC terminates immediately upon launch or does not display its main window, follow these progressive diagnostic steps:
+    1. Check for runtime dialogs: If Windows displays a missing framework error, confirm whether `Microsoft.AspNetCore.App` or `Microsoft.WindowsDesktop.App` version 8 is required, and install the matching ASP.NET Core Runtime 8 (x64).
+    2. Verify installed .NET runtimes: Run `dotnet --list-runtimes` in PowerShell to ensure both `Microsoft.WindowsDesktop.App 8.x` and `Microsoft.AspNetCore.App 8.x` are present.
+    3. Check Task Manager: Press Ctrl + Shift + Esc and look for lingering `PocketMC.Desktop.exe` or Java processes holding instance locks, and end them.
+    4. Restart Windows: A reboot clears temporary file locks, unbinds stale sockets, and completes runtime registrations.
+    5. Reinstall using the official installer: Download the latest setup installer from GitHub Releases and run it. Reinstalling refreshes application files without deleting your servers, worlds, plugins, or configurations.
+    6. Inspect Windows Event Viewer: Open `eventvwr.msc`, navigate to Windows Logs > Application, and look for Error events with Source `.NET Runtime` or `Application Error` at the crash timestamp to view the stack trace.
+    7. Escalate to PocketMC Support: Gather your Windows version (`winver`), PocketMC version, and Event Viewer error logs, and share them on the PocketMC Discord or GitHub repository.
 
 ---
 

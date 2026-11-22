@@ -76,6 +76,63 @@ export const faqItems: FaqItem[] = [
 		]
 	},
 	{
+		id: 'dotnet-runtime',
+		category: 'Installation & Security',
+		question: 'Why does PocketMC still ask me to install .NET after installing .NET 8 Desktop Runtime?',
+		answer: [
+			'PocketMC for Windows is built with .NET 8. In framework-dependent releases, the Windows .NET host checks for three distinct shared frameworks:',
+			'1. <code>Microsoft.NETCore.App</code>: Core runtime execution engine and standard base class libraries.',
+			'2. <code>Microsoft.WindowsDesktop.App</code>: Windows Presentation Foundation (WPF) desktop user interface controls.',
+			'3. <code>Microsoft.AspNetCore.App</code>: Web server libraries powering PocketMC\'s embedded local REST API and remote dashboard pairing.',
+			'Installing only the .NET Desktop Runtime provides <code>Microsoft.NETCore.App</code> and <code>Microsoft.WindowsDesktop.App</code>, but leaves out <code>Microsoft.AspNetCore.App</code>. Because PocketMC integrates an embedded Kestrel service for remote management, Windows stops and prompts for the missing ASP.NET Core framework.',
+			'To resolve this, download and install the latest <strong>ASP.NET Core Runtime 8 (Windows x64)</strong> from the official Microsoft download portal: <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" target="_blank" rel="noopener noreferrer">https://dotnet.microsoft.com/en-us/download/dotnet/8.0</a>. You do not need the exact 8.0.0 build mentioned in the dialog; any newer servicing release of .NET 8 (such as 8.0.12 or newer) satisfies the dependency.',
+			'To check which frameworks are currently installed on your computer, open PowerShell or Command Prompt and run the command below. Verify that both <code>Microsoft.WindowsDesktop.App</code> and <code>Microsoft.AspNetCore.App</code> appear under version 8.'
+		],
+		code: 'dotnet --list-runtimes'
+	},
+	{
+		id: 'smart-app-control',
+		category: 'Installation & Security',
+		question: 'Why does Windows 11 Smart App Control block the PocketMC installer?',
+		answer: [
+			'Windows 11 Smart App Control (SAC) is an AI-powered security layer designed to block applications and binaries that lack verified digital signatures or established reputation in Microsoft\'s cloud catalog.',
+			'Unlike Microsoft Defender SmartScreen (which offers a clickable "More info" bypass option), Smart App Control blocks unrecognized software unconditionally at the operating system level, with no standard per-app exception or whitelist dialog.',
+			'PocketMC is an open-source project. Because community builds may not carry an expensive commercial EV code-signing certificate, Smart App Control flags the installer as untrusted.',
+			'Always ensure you download PocketMC exclusively from official sources, such as our official GitHub Releases (<a href="https://github.com/PocketMC/pocket-mc-windows/releases" target="_blank" rel="noopener noreferrer">https://github.com/PocketMC/pocket-mc-windows/releases</a>) or the pocketmc.github.io website. Check the releases page for newly signed builds or status notices.',
+			'Note that Smart App Control evaluates binaries across the entire system. Neither Microsoft Winget nor extracting the portable ZIP archive is guaranteed to bypass Smart App Control if the binaries are blocked by policy.',
+			'Per official Microsoft documentation, Smart App Control operates globally in one of three modes: On, Evaluation, or Off. Disabling Smart App Control globally reduces protection for all applications on your PC and is a serious security trade-off, not a routine fix. Additionally, depending on your Windows build and update state, turning Smart App Control off may be permanent until a clean Windows 11 reinstallation or full system reset.',
+			'For full guidance on Smart App Control behavior and policies, refer to the <a href="https://support.microsoft.com/en-us/windows/what-is-smart-app-control-285ea03d-fa10-4cd6-9499-503760814724" target="_blank" rel="noopener noreferrer">official Microsoft Smart App Control documentation</a>.'
+		],
+		menuPath: ['Windows Security', 'App & browser control', 'Smart App Control settings']
+	},
+	{
+		id: 'windows-publisher',
+		category: 'Installation & Security',
+		question: 'Why does Windows SmartScreen warn about an unknown publisher?',
+		answer: [
+			'Microsoft Defender SmartScreen displays a warning titled "Windows protected your PC" when launching newly published or less common executable files that have not yet accumulated cloud reputation.',
+			'Unlike Windows 11 Smart App Control (which blocks unverified applications outright without an override), SmartScreen allows you to proceed. Click "More info" on the dialog banner, verify the publisher and application details, and select "Run anyway" to start the installer.',
+			'PocketMC is 100% free and open-source under the MIT license. You can inspect the complete source code, build scripts, and release checksums on GitHub at any time.'
+		],
+		menuPath: ['More info', 'Run anyway']
+	},
+	{
+		id: 'startup-troubleshooting',
+		category: 'Installation & Security',
+		question: 'PocketMC won’t open or closes immediately. How can I fix it?',
+		answer: [
+			'If PocketMC terminates immediately upon launch or does not display its main window, follow these progressive diagnostic steps:',
+			'1. Check for runtime dialogs: If Windows displays a missing framework error, confirm whether <code>Microsoft.AspNetCore.App</code> or <code>Microsoft.WindowsDesktop.App</code> version 8 is required, and install the matching ASP.NET Core Runtime 8 (x64) as described in the .NET runtime guide above.',
+			'2. Verify installed .NET runtimes: Open PowerShell and run <code>dotnet --list-runtimes</code> to ensure both <code>Microsoft.WindowsDesktop.App 8.x</code> and <code>Microsoft.AspNetCore.App 8.x</code> are present on your system.',
+			'3. Check Task Manager for lingering processes: Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>, inspect the Processes and Details tabs for any background <code>PocketMC.Desktop.exe</code> or Java processes holding instance locks, and end them.',
+			'4. Restart your PC: A system reboot clears temporary file locks, unbinds stale loopback sockets, and completes any pending Windows runtime registrations.',
+			'5. Reinstall using the official installer: Download the latest setup installer from GitHub Releases and run it. Reinstalling refreshes the desktop application binaries in <code>%LOCALAPPDATA%\\Programs\\PocketMC</code> without deleting your servers, worlds, plugins, or configurations.',
+			'6. Inspect Windows Event Viewer: If PocketMC closes silently with no visible message, open Event Viewer (press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>eventvwr.msc</code>, and hit Enter). Navigate to <strong>Windows Logs › Application</strong> and check for Error events with Source <code>.NET Runtime</code> or <code>Application Error</code> at the crash timestamp to view the stack trace.',
+			'7. Contact PocketMC Support: If the issue persists, gather your Windows version (run <code>winver</code>), PocketMC version, and the Event Viewer error log. Join our <a href="https://discord.gg/mWdMr8Mc2m" target="_blank" rel="noopener noreferrer">Discord community</a> or open an issue on the <a href="https://github.com/PocketMC/pocket-mc-windows/issues" target="_blank" rel="noopener noreferrer">GitHub repository</a> for assistance.'
+		],
+		menuPath: ['Windows Logs', 'Application', '.NET Runtime / Application Error']
+	},
+	{
 		id: 'ai-privacy',
 		category: 'Installation & Security',
 		question: 'Are my server logs shared with third-party AI systems?',
@@ -83,16 +140,6 @@ export const faqItems: FaqItem[] = [
 			'Only if you explicitly configure an AI provider and request a log summary.',
 			'PocketMC pre-processes and sanitizes all logs locally (automatically scrubbing IP addresses, player emails, and personal info) before sending them to your provider of choice (Google Gemini, OpenAI, Claude, Mistral, Groq, or local Ollama).'
 		]
-	},
-	{
-		id: 'windows-publisher',
-		category: 'Installation & Security',
-		question: 'Why does Windows SmartScreen warn about an unknown publisher?',
-		answer: [
-			'The Windows builds are signed through community certificates. When SmartScreen appears on first run, click "More info" and then "Run anyway" to launch the installer.',
-			'PocketMC is 100% free, open source, and auditable on GitHub.'
-		],
-		menuPath: ['More info', 'Run anyway']
 	},
 	{
 		id: 'java-runtimes',

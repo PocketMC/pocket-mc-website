@@ -1,5 +1,5 @@
 {
-  "stars": 40,
+  "stars": 45,
   "version": "v1.9.10",
   "rawVersion": "1.9.10",
   "license": "MIT",
@@ -7,15 +7,15 @@
   "releasesUrl": "https://github.com/PocketMC/pocket-mc-windows/releases",
   "downloadUrl": "https://github.com/PocketMC/pocket-mc-windows/releases/download/v1.9.10/PocketMC-Setup.exe",
   "latestReleaseUrl": "https://github.com/PocketMC/pocket-mc-windows/releases/latest",
-  "inspectedAt": "2026-10-28T08:12:01.805Z",
+  "inspectedAt": "2026-11-22T09:55:32.345Z",
   "name": "pocket-mc-windows",
   "full_name": "PocketMC/pocket-mc-windows",
   "description": "Windows desktop app to locally host and manage Minecraft Java and Bedrock Edition servers without any mess.",
   "html_url": "https://github.com/PocketMC/pocket-mc-windows",
-  "stargazers_count": 40,
-  "forks_count": 5,
-  "open_issues_count": 4,
+  "stargazers_count": 45,
+  "forks_count": 6,
+  "open_issues_count": 5,
   "default_branch": "master",
-  "updated_at": "2026-10-26T04:20:17Z",
-  "pushed_at": "2026-10-26T14:05:02Z"
+  "updated_at": "2026-11-20T21:02:49Z",
+  "pushed_at": "2026-11-19T12:43:11Z"
 }

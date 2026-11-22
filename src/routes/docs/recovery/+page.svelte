@@ -75,3 +75,11 @@
 	<code class="mono">ES_SYSTEM_REQUIRED | ES_CONTINUOUS</code> while any server runs.
 	A coordinator tracks running instances; when the last server stops, normal Windows power-saving behavior resumes automatically.
 </p>
+
+<h2 id="application-troubleshooting">Desktop Application Startup Troubleshooting</h2>
+<p>
+	If the PocketMC Windows application itself terminates unexpectedly or fails to launch, inspect Windows Event Viewer (<code class="mono">eventvwr.msc</code>) under <strong>Windows Logs › Application</strong> for <code class="mono">.NET Runtime</code> and <code class="mono">Application Error</code> entries.
+</p>
+<p>
+	For progressive diagnostic steps, missing .NET framework resolution, and Windows security configurations, consult the <a href="/faq#startup-troubleshooting">Startup Troubleshooting FAQ</a>.
+</p>

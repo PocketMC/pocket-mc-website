@@ -35,21 +35,21 @@
 	<title>PocketMC FAQ · Local Minecraft Server Hosting Setup & Troubleshooting</title>
 	<meta
 		name="description"
-		content="Answers to frequently asked questions about local Minecraft server hosting on Windows. Learn how to host servers without port forwarding, resolve Java runtime errors, and configure cloud backups."
+		content="Answers to frequently asked questions about local Minecraft server hosting on Windows. Learn how to host servers without port forwarding, resolve .NET and Java runtime errors, troubleshoot Windows Smart App Control, and configure backups."
 	/>
 	<meta
 		name="keywords"
-		content="minecraft server hosting faq, local minecraft server setup, host minecraft server without port forwarding, pocketmc troubleshooting, adoptium java minecraft error"
+		content="minecraft server hosting faq, local minecraft server setup, host minecraft server without port forwarding, pocketmc troubleshooting, dotnet runtime error, aspnetcore app missing, windows smart app control pocketmc, smartscreen run anyway, adoptium java minecraft error"
 	/>
 	<meta property="og:title" content="PocketMC FAQ · Local Minecraft Server Hosting Setup & Troubleshooting" />
 	<meta
 		property="og:description"
-		content="Frequently asked questions about local Minecraft server hosting on Windows. Learn how to host servers without port forwarding, resolve Java runtime errors, and configure cloud backups."
+		content="Frequently asked questions about local Minecraft server hosting on Windows. Troubleshoot .NET 8 and ASP.NET Core runtimes, Windows Smart App Control, SmartScreen warnings, and server setup."
 	/>
 	<meta name="twitter:title" content="PocketMC FAQ · Local Minecraft Server Hosting Setup & Troubleshooting" />
 	<meta
 		name="twitter:description"
-		content="Frequently asked questions about local Minecraft server hosting on Windows. Learn how to host servers without port forwarding, resolve Java runtime errors, and configure cloud backups."
+		content="Frequently asked questions about local Minecraft server hosting on Windows. Troubleshoot .NET 8 and ASP.NET Core runtimes, Windows Smart App Control, SmartScreen warnings, and server setup."
 	/>
 
 	{@html `<script type="application/ld+json">${JSON.stringify({
@@ -79,7 +79,7 @@
 			name: item.question,
 			acceptedAnswer: {
 				'@type': 'Answer',
-				text: item.answer.join(' ')
+				text: item.answer.map((p) => p.replace(/<[^>]*>/g, '')).join(' ')
 			}
 		}))
 	})}</script>`}
@@ -106,7 +106,7 @@
 					{#each faqItems.filter((i) => i.category === category) as item (item.id)}
 						<Question id={item.id} question={item.question}>
 							{#each item.answer as paragraph}
-								<p>{paragraph}</p>
+								<p>{@html paragraph}</p>
 							{/each}
 							{#if item.code}
 								<Code text={item.code} />
