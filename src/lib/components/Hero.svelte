@@ -4,7 +4,7 @@
 	import Visualizer from './Visualizer.svelte';
 
 	let {
-		version = 'v1.9.10',
+		version = 'v1.9.11',
 		license = 'MIT'
 	}: {
 		version?: string | null;

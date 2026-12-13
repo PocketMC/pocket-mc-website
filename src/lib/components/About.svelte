@@ -15,7 +15,7 @@
 			label: 'Terminal & Diagnostics',
 			items: [
 				{ glyph: 'terminal', text: 'ANSI color console with live logs and command history.' },
-				{ glyph: 'zap', text: 'Offline crash summaries powered by local Ollama models.' },
+				{ glyph: 'zap', text: 'Offline crash summaries powered by local Ollama models (Gemini, Claude, GPT, Mistral, Groq).' },
 				{ glyph: 'cpu', text: 'Real-time CPU, RAM, and tick stability telemetry.' },
 				{ glyph: 'shield', text: 'One-click graceful stop and process termination.' },
 				{ glyph: 'folder-open', text: 'Filter logs by keywords, warnings, and errors.' }

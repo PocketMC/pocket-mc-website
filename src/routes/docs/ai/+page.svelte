@@ -39,35 +39,40 @@
 	<thead>
 		<tr>
 			<th>Provider</th>
-			<th>Default Model</th>
+			<th>Updated Models (v1.9.11)</th>
 			<th>Typical Use Case</th>
 		</tr>
 	</thead>
 	<tbody>
 		<tr>
 			<td><strong>Google Gemini</strong></td>
-			<td><code class="mono">gemini-3.8-flash</code></td>
+			<td><code class="mono">gemini-3.8-flash</code>, <code class="mono">gemini-3.5-flash-lite</code>, <code class="mono">gemini-4-*</code></td>
 			<td>Large context windows capable of ingesting entire historical session logs in a single prompt.</td>
 		</tr>
 		<tr>
 			<td><strong>OpenAI</strong></td>
-			<td><code class="mono">gpt-4o-mini</code></td>
-			<td>Quick post-mortems and structured JSON extraction of crash causes.</td>
+			<td><code class="mono">gpt-6-luna</code>, <code class="mono">gpt-6.3-astra</code>, <code class="mono">gpt-6.2-sol</code>, <code class="mono">gpt-6.1-terra</code>, <code class="mono">gpt-5.6-*</code></td>
+			<td>Quick post-mortems and structured JSON extraction of crash causes. Uses <code>max_completion_tokens</code> without temperature for GPT-5/6.</td>
 		</tr>
 		<tr>
 			<td><strong>Anthropic Claude</strong></td>
-			<td><code class="mono">claude-3-5-haiku-latest</code></td>
+			<td><code class="mono">claude-haiku-5-5</code>, <code class="mono">claude-sonnet-5-5</code>, <code class="mono">claude-opus-5-5</code>, <code class="mono">claude-fable-5-2</code></td>
 			<td>Detailed root-cause analysis of complex Java exceptions and conflicting mod bytecode.</td>
 		</tr>
 		<tr>
-			<td><strong>Mistral</strong></td>
-			<td><code class="mono">mistral-large-latest</code></td>
+			<td><strong>Mistral AI</strong></td>
+			<td><code class="mono">mistral-large-latest</code>, <code class="mono">devstral-latest</code></td>
 			<td>High-accuracy reasoning and multi-language error message diagnosis.</td>
 		</tr>
 		<tr>
 			<td><strong>Groq</strong></td>
-			<td><code class="mono">llama-3.3-70b-versatile</code></td>
+			<td><code class="mono">openai/gpt-oss-20b</code>, <code class="mono">qwen/qwen3.8-27b</code></td>
 			<td>Ultra-low latency inference returning summaries within seconds of a server crash.</td>
+		</tr>
+		<tr>
+			<td><strong>Ollama (Local)</strong></td>
+			<td>Default: <code class="mono">qwen3:8b</code>; also <code class="mono">llama3.2</code>, <code class="mono">qwen2.5-coder</code></td>
+			<td>Zero cloud cost, fully offline log analysis on your local GPU or CPU.</td>
 		</tr>
 	</tbody>
 </table>

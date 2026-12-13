@@ -80,7 +80,7 @@ export const faqItems: FaqItem[] = [
 		category: 'Installation & Security',
 		question: 'Why does PocketMC still ask me to install .NET after installing .NET 8 Desktop Runtime?',
 		answer: [
-			'PocketMC for Windows is built with .NET 8. In framework-dependent releases, the Windows .NET host checks for three distinct shared frameworks:',
+			'PocketMC for Windows is built with .NET 8. Starting with <strong>v1.9.11</strong>, official installer releases are self-contained and bundle all required .NET 8 runtimes automatically. In earlier framework-dependent releases (v1.9.10 and older), the Windows .NET host checks for three distinct shared frameworks:',
 			'1. <code>Microsoft.NETCore.App</code>: Core runtime execution engine and standard base class libraries.',
 			'2. <code>Microsoft.WindowsDesktop.App</code>: Windows Presentation Foundation (WPF) desktop user interface controls.',
 			'3. <code>Microsoft.AspNetCore.App</code>: Web server libraries powering PocketMC\'s embedded local REST API and remote dashboard pairing.',
@@ -122,9 +122,9 @@ export const faqItems: FaqItem[] = [
 		question: 'PocketMC won’t open or closes immediately. How can I fix it?',
 		answer: [
 			'If PocketMC terminates immediately upon launch or does not display its main window, follow these progressive diagnostic steps:',
-			'1. Check for runtime dialogs: If Windows displays a missing framework error, confirm whether <code>Microsoft.AspNetCore.App</code> or <code>Microsoft.WindowsDesktop.App</code> version 8 is required, and install the matching ASP.NET Core Runtime 8 (x64) as described in the .NET runtime guide above.',
-			'2. Verify installed .NET runtimes: Open PowerShell and run <code>dotnet --list-runtimes</code> to ensure both <code>Microsoft.WindowsDesktop.App 8.x</code> and <code>Microsoft.AspNetCore.App 8.x</code> are present on your system.',
-			'3. Check Task Manager for lingering processes: Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>, inspect the Processes and Details tabs for any background <code>PocketMC.Desktop.exe</code> or Java processes holding instance locks, and end them.',
+			'1. Check for runtime dialogs (v1.9.10 and earlier or source builds): v1.9.11+ releases are self-contained and bundle all required .NET 8 runtimes. On older framework-dependent builds, if Windows displays a missing framework error, install ASP.NET Core Runtime 8 (x64) as described in the .NET runtime guide above.',
+			'2. Verify installed .NET runtimes (v1.9.10 and earlier): Open PowerShell and run <code>dotnet --list-runtimes</code> to ensure both <code>Microsoft.WindowsDesktop.App 8.x</code> and <code>Microsoft.AspNetCore.App 8.x</code> are present on your system.',
+			'3. Check Task Manager for lingering processes: Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>, inspect the Processes and Details tabs for any background <code>PocketMC.exe</code> (or <code>PocketMC.Desktop.exe</code> in older builds) or Java processes holding instance locks, and end them.',
 			'4. Restart your PC: A system reboot clears temporary file locks, unbinds stale loopback sockets, and completes any pending Windows runtime registrations.',
 			'5. Reinstall using the official installer: Download the latest setup installer from GitHub Releases and run it. Reinstalling refreshes the desktop application binaries in <code>%LOCALAPPDATA%\\Programs\\PocketMC</code> without deleting your servers, worlds, plugins, or configurations.',
 			'6. Inspect Windows Event Viewer: If PocketMC closes silently with no visible message, open Event Viewer (press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>eventvwr.msc</code>, and hit Enter). Navigate to <strong>Windows Logs › Application</strong> and check for Error events with Source <code>.NET Runtime</code> or <code>Application Error</code> at the crash timestamp to view the stack trace.',

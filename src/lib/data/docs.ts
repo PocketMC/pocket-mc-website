@@ -27,7 +27,7 @@ export const groups: { label: string; pages: DocPage[] }[] = [
 			{
 				slug: 'addons',
 				title: 'Plugins & Mods',
-				summary: 'Modrinth and CurseForge marketplace browsing, dependency resolution, and Geyser crossplay.'
+				summary: 'Modrinth and CurseForge marketplace browsing, Data Pack & Resource Pack browser, dependency resolution, SHA-1 import, and Geyser crossplay.'
 			},
 			{
 				slug: 'management',

@@ -24,8 +24,9 @@
 	PocketMC coordinates disk synchronization before packaging the world:
 </p>
 <ol>
-	<li>If RCON is enabled in <code class="mono">server.properties</code>, PocketMC connects via loopback RCON and issues <code class="mono">save-off</code>, followed by <code class="mono">save-all</code>.</li>
-	<li>If RCON is disabled, PocketMC sends <code class="mono">save-off</code> and <code class="mono">save-all</code> directly to process standard input and monitors console logs for save confirmation output (<code class="mono">saved the chunks</code> or <code class="mono">all dimensions are saved</code>).</li>
+	<li>If RCON is enabled in <code class="mono">server.properties</code>, PocketMC connects via loopback RCON and issues <code class="mono">save-off</code>, followed by <code class="mono">save-all flush</code>.</li>
+	<li>If RCON is disabled on a running Java server, PocketMC falls back to sending <code class="mono">save-off</code> and <code class="mono">save-all flush</code> directly to process standard input and waits for save confirmation.</li>
+	<li>For running Bedrock Dedicated Servers, PocketMC coordinates live hot backups using <code class="mono">save hold</code>, <code class="mono">save query</code>, and <code class="mono">save resume</code> with exact file-length snapshots.</li>
 	<li>Skips transient lock files like <code class="mono">session.lock</code> that prevent archive extraction.</li>
 	<li>Compresses the world folder into a timestamped zip archive (<code class="mono">world-yyyy-MM-dd-HH-mm-ss.zip</code>).</li>
 	<li>Executes <code class="mono">save-on</code> in a guaranteed cleanup block to resume normal background saving.</li>
@@ -39,7 +40,7 @@
 	<li>Integrity validation: Checks the hash of each backup file against the recorded checksum before any restore attempt.</li>
 	<li>Trigger tracking: Records whether each backup was initiated manually or by the background scheduler.</li>
 	<li>Size delta: Calculates byte differences between consecutive backups so you can monitor world growth.</li>
-	<li>Local retention: Automatically keeps the configured number of backups (default: 5), deleting older zip files and pruning orphaned manifest entries.</li>
+	<li>Local retention: Automatically keeps the configured number of backups (default: 10), deleting older zip files and pruning orphaned manifest entries, with toggles to disable automated retention or exempt manual backups from the keep limit.</li>
 </ul>
 
 <h2 id="cloud-providers">Cloud Storage Providers</h2>

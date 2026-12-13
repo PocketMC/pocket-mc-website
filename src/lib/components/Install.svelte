@@ -161,7 +161,7 @@
 					<span class="step-num">1</span>
 					<div class="step-info">
 						<h4>Install &amp; Launch</h4>
-						<p>Run the Windows installer or <code>winget install PocketMC</code>. No admin rights or manual Java setup needed.</p>
+						<p>Run the Windows installer or <code>winget install PocketMC.PocketMC</code>. No admin rights or manual Java setup needed.</p>
 					</div>
 				</div>
 				<div class="step-col">

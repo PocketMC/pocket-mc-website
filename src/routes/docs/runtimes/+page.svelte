@@ -34,27 +34,27 @@
 	</thead>
 	<tbody>
 		<tr>
-			<td>Minecraft 1.20.5 to Latest</td>
-			<td>Java 21 / Java 25</td>
+			<td>Minecraft 26.x (calendar-versioned)</td>
+			<td>Java 25</td>
 			<td>Vanilla, Paper, Fabric, NeoForge</td>
 		</tr>
 		<tr>
-			<td>Minecraft 1.18 to 1.20.4</td>
+			<td>Minecraft 1.20.5 to 1.21.99</td>
+			<td>Java 21</td>
+			<td>Vanilla, Paper, Fabric, NeoForge</td>
+		</tr>
+		<tr>
+			<td>Minecraft 1.17 to 1.20.4</td>
 			<td>Java 17</td>
 			<td>Vanilla, Paper, Fabric, Forge</td>
 		</tr>
 		<tr>
-			<td>Minecraft 1.17 to 1.17.1</td>
-			<td>Java 16</td>
-			<td>Vanilla, Paper, Fabric</td>
-		</tr>
-		<tr>
-			<td>Minecraft 1.12 to 1.16.5</td>
-			<td>Java 11 / Java 8</td>
+			<td>Minecraft 1.16.5</td>
+			<td>Java 11</td>
 			<td>Vanilla, Paper, Forge</td>
 		</tr>
 		<tr>
-			<td>Minecraft 1.8.8 to 1.11.2</td>
+			<td>Minecraft 1.0 to 1.16.4</td>
 			<td>Java 8</td>
 			<td>Vanilla, Paper, Classic Forge</td>
 		</tr>
@@ -69,7 +69,7 @@
 	<li>PocketMC queries the Adoptium API for Windows x64 HotSpot packages (<code class="mono">image_type=jre</code>).</li>
 	<li>If a standalone JRE is unavailable for that release, it falls back to the full JDK package.</li>
 	<li>Network requests use an exponential retry policy (2s, 5s, 10s delays across 3 attempts).</li>
-	<li>Downloads are saved to <code class="mono">runtimes/java-{'{'}version{'}'}/</code> and verified by running <code class="mono">java -version</code> against the extracted executable.</li>
+	<li>Downloads are saved to <code class="mono">runtime/java{'{'}version{'}'}/</code> and verified by running <code class="mono">java -version</code> against the extracted executable.</li>
 </ol>
 
 <h2 id="memory-guards">Memory Limits &amp; Hardware Allocation Checks</h2>
@@ -103,5 +103,5 @@
 	While Minecraft server instances run inside isolated Adoptium Java and PHP runtimes provisioned by PocketMC, the PocketMC Windows desktop application itself is built on .NET 8.
 </p>
 <p>
-	In framework-dependent installations, PocketMC requires both the .NET 8 Desktop Runtime (for the WPF interface) and the ASP.NET Core Runtime 8 (for the embedded Kestrel REST and WebSocket server). If Windows prompts that a framework is missing or if PocketMC closes on launch, consult the <a href="/faq#dotnet-runtime">.NET Runtime Troubleshooting FAQ</a>.
+	Starting with <strong>v1.9.11</strong>, official Windows installer builds are published as self-contained packages that bundle both the .NET 8 Desktop Runtime and ASP.NET Core Runtime 8—no separate .NET installation is required. For earlier framework-dependent releases (v1.9.10 and older) or custom source builds, consult the <a href="/faq#dotnet-runtime">.NET Runtime Troubleshooting FAQ</a>.
 </p>

@@ -38,7 +38,7 @@ export const toolComparisons: CompetitorComparison[] = [
 		group: 'desktop',
 		coreStrength: 'Complete Local Minecraft server management with zero headache.',
 		pocketmcWins:
-			'Runs locally on your Windows PC. Includes Java (with NeoForge), native BDS, PocketMine-MP, Geyser crossplay, managed Adoptium/PHP runtimes, defensive cloud backups with staging and rollback (Google Drive, OneDrive, Dropbox), automated Playit.gg game tunnels, Cloudflare web dashboard tunnels, AI diagnostics (local Ollama or cloud), and open-source MIT code.',
+			'Runs locally on your Windows PC. Includes Java (8 through 25), native BDS, PocketMine-MP, Geyser crossplay, managed Adoptium/PHP runtimes, defensive cloud backups with staging and rollback (Google Drive, OneDrive, Dropbox), automated Playit.gg v2.1.0 game tunnels with custom tunnel address toggles, Cloudflare web dashboard tunnels, AI diagnostics (local Ollama or cloud with updated catalogs), console command autocomplete, Data & Resource Pack browser, UI scaling (75-200%), dashboard server hiding, Windows 11 live accent/theme sync, and open-source MIT code.',
 		isPocketMC: true,
 		proof: {
 			claim:

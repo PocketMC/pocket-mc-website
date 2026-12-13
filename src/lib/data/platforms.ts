@@ -4,7 +4,7 @@ export const installerUrl =
 export const portableUrl =
 	'https://github.com/PocketMC/pocket-mc-windows/releases/latest/download/PocketMC-win-Portable.zip';
 
-export const wingetCommand = 'winget install PocketMC';
+export const wingetCommand = 'winget install PocketMC.PocketMC';
 
 export interface InstallOption {
 	id: 'installer' | 'winget' | 'portable';

@@ -40,9 +40,9 @@
 	<meta name="twitter:image" content="https://pocketmc.github.io/screenshots/screenshot-dashboard.webp" />
 	<meta name="twitter:image:alt" content="PocketMC - Windows Minecraft Server Manager Dashboard" />
 
-	<meta property="og:updated_time" content="2026-10-18T00:00:00Z" />
-	<meta property="article:modified_time" content="2026-10-18T00:00:00Z" />
-	<meta name="date" content="2026-10-18" />
+	<meta property="og:updated_time" content="2026-12-13T00:00:00Z" />
+	<meta property="article:modified_time" content="2026-12-13T00:00:00Z" />
+	<meta name="date" content="2026-12-13" />
 
 	<meta name="author" content="DS Labs" />
 	<meta name="creator" content="DS Labs" />
@@ -63,7 +63,7 @@
 		alternateName: ['PocketMC', 'Pocket MC', 'PocketMC Windows', 'PocketMC Local Minecraft Server Hosting Software'],
 		applicationCategory: 'GameApplication, UtilitiesApplication, ServerApplication',
 		operatingSystem: 'Windows 10, Windows 11 (64-bit)',
-		softwareVersion: data.version || 'v1.9.10',
+		softwareVersion: data.version || 'v1.9.11',
 		image: 'https://pocketmc.github.io/screenshots/screenshot-dashboard.webp',
 		screenshot: 'https://pocketmc.github.io/screenshots/screenshot-dashboard.webp',
 		license: 'https://github.com/PocketMC/pocket-mc-windows/blob/master/LICENSE',

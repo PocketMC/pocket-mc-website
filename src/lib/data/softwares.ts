@@ -47,5 +47,12 @@ export const serverSoftwares = [
 		description: 'Fast PHP-based Bedrock server engine with managed PHP 8.2.',
 		tag: 'PHP',
 		versions: 'PM5 Latest'
+	},
+	{
+		name: 'zh-CN Localization',
+		icon: '/icons/papermc.webp',
+		description: 'Full Simplified Chinese localization with 2,058 translation entries and zero missing keys.',
+		tag: 'i18n',
+		versions: 'v1.9.11'
 	}
 ];

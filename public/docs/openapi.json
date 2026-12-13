@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PocketMC Remote Control REST API",
-    "version": "1.9.10",
+    "version": "1.9.11",
     "description": "Embedded ASP.NET Core Kestrel HTTP & WebSocket API running locally on port 25580 for orchestrating local Minecraft servers, managing instances, streaming real-time console output, and managing files.",
     "contact": {
       "name": "PocketMC",

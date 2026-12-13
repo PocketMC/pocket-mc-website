@@ -158,7 +158,7 @@
 					Free and open-source software licensed under the {license ?? 'MIT'} License.
 				</span>
 				<span class="legal-date">
-					<time datetime="2026-10-18">Updated: October 2026</time>
+					<time datetime="2026-12-13">Updated: December 2026</time>
 				</span>
 			</div>
 			<p class="disclaimer-note">

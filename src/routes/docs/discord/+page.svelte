@@ -72,7 +72,7 @@
 		<tr>
 			<td><strong>Show Engine and Version</strong></td>
 			<td>Enabled</td>
-			<td>Displays the server platform and version string (for example, <code class="mono">Paper 1.21.4</code>).</td>
+			<td>Displays the server platform and version string (for example, <code class="mono">Paper 1.21.11</code>).</td>
 		</tr>
 		<tr>
 			<td><strong>Show Player Count</strong></td>

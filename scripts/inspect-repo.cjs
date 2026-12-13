@@ -6,7 +6,7 @@ async function inspectRepo() {
   console.log('Inspecting PocketMC repository and GitHub API...');
 
   const repoDir = path.resolve(__dirname, '../../pocket-mc-windows');
-  let localVersion = '1.9.10';
+  let localVersion = '1.9.11';
   let localLicense = 'MIT';
   let stars = 32;
 
@@ -134,7 +134,7 @@ async function inspectRepo() {
     license: finalLicense,
     repoUrl: 'https://github.com/PocketMC/pocket-mc-windows',
     releasesUrl: 'https://github.com/PocketMC/pocket-mc-windows/releases',
-    downloadUrl: `https://github.com/PocketMC/pocket-mc-windows/releases/download/${finalVersion}/PocketMC-Setup.exe`,
+    downloadUrl: `https://github.com/PocketMC/pocket-mc-windows/releases/download/${finalVersion}/PocketMC-win-Setup.exe`,
     latestReleaseUrl: 'https://github.com/PocketMC/pocket-mc-windows/releases/latest',
     inspectedAt: new Date().toISOString(),
     ...repoDetails

@@ -21,11 +21,12 @@
 <h2 id="playit-gg">Playit.gg Integration</h2>
 <p>
 	PocketMC embeds the official <a href="https://playit.gg" target="_blank" rel="noopener noreferrer">Playit.gg</a>
-	agent into its application directory. When started, the agent maintains an encrypted outbound connection to Playit's anycast routing edge.
+	daemon (<code class="mono">v2.1.0</code> / <code class="mono">playitd</code>) into its application directory with pinned SHA-256 verification and isolated IPC pipes (<code class="mono">--socket-path</code>). When started, the agent maintains an encrypted outbound connection to Playit's anycast routing edge.
 </p>
 <ul>
 	<li>No router configuration: Connections tunnel outbound over UDP/TCP, avoiding manual router port forwarding.</li>
 	<li>Protocol support: Automatically maps Minecraft Java (25565 TCP), Bedrock (19132 UDP), Geyser crossplay, and Simple Voice Chat (24454 UDP).</li>
+	<li>Per-server tunnel toggle: Disable automatic Playit creation per instance (<code class="mono">AutoCreatePlayitTunnel</code>) to use a custom public address or LAN-only hosting.</li>
 	<li>Process supervisor: Monitors agent output with automated secret redaction, tracks connection state, and retries with exponential backoff if the tunnel drops.</li>
 	<li>Network change awareness: Reconnects the tunnel when network interfaces change or when Windows resumes from sleep.</li>
 </ul>

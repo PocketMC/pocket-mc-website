@@ -64,11 +64,10 @@
 │       └── backups/
 │           ├── .pocket-mc-backups.json  # Checksum manifest and trigger history
 │           └── world-2026-03-15.zip # Local world archives
-├── runtimes/
-│   ├── java-8/                      # Adoptium JRE binaries for classic builds
-│   ├── java-17/                     # Adoptium JRE for 1.18 - 1.20.4
-│   └── java-21/                     # Adoptium JRE for modern 1.20.5+
 ├── runtime/
+│   ├── java8/                       # Adoptium JRE binaries for classic builds
+│   ├── java17/                      # Adoptium JRE for 1.17 - 1.20.4
+│   ├── java21/                      # Adoptium JRE for 1.20.5 - 1.21.99
 │   └── php8.2/                      # App-local PHP runtime for PocketMine-MP
 ├── tunnel/
 │   ├── playit.exe                   # Verified tunnel agent binary
@@ -82,7 +81,7 @@
 	Setting up your first server takes a few steps:
 </p>
 <ol>
-	<li>Run <strong class="mono">PocketMC-Setup.exe</strong> and complete initial folder selection.</li>
+	<li>Run <strong class="mono">PocketMC-win-Setup.exe</strong> and complete initial folder selection.</li>
 	<li>Click <MenuPath steps={['Create Server', 'Select Engine']} /> and choose your preferred engine (Vanilla, Paper, Fabric, Forge, NeoForge, Bedrock BDS, or PocketMine-MP).</li>
 	<li>Pick a Minecraft version. PocketMC checks whether the required Java or PHP runtime is present and downloads it automatically if needed.</li>
 	<li>Click <strong>Start Server</strong>. The terminal will initialize and stream startup output in real time.</li>

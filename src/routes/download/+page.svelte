@@ -94,7 +94,7 @@
 						<Glyph name="package" size={16} />
 						<h3>Java & Runtimes</h3>
 					</div>
-					<p>No pre-installed Java needed (Adoptium OpenJDK is auto-provisioned). PocketMC desktop requires .NET 8 Desktop Runtime and ASP.NET Core Runtime (x64).</p>
+					<p>No pre-installed Java or .NET needed—official v1.9.11+ releases bundle the .NET 8 Desktop and ASP.NET Core runtimes, and Adoptium OpenJDK / PHP are auto-provisioned.</p>
 				</div>
 
 				<div class="req-card">
@@ -114,7 +114,7 @@
 				</div>
 				<div class="faq-row">
 					<h3>Why does PocketMC ask for .NET or close immediately on startup?</h3>
-					<p>PocketMC uses .NET 8 and embeds an ASP.NET Core service for local and remote dashboard management. If Windows prompts for a missing runtime or PocketMC closes immediately, see our <a href="/faq#dotnet-runtime">.NET Runtime guide</a> and <a href="/faq#startup-troubleshooting">startup troubleshooting steps</a>.</p>
+					<p>PocketMC uses .NET 8 and embeds an ASP.NET Core service for local and remote dashboard management. Official v1.9.11+ releases are self-contained and bundle both runtimes automatically; if you are running an older build (v1.9.10 or earlier) or a framework-dependent build, see our <a href="/faq#dotnet-runtime">.NET Runtime guide</a> and <a href="/faq#startup-troubleshooting">startup troubleshooting steps</a>.</p>
 				</div>
 				<div class="faq-row">
 					<h3>What if Windows SmartScreen or Smart App Control blocks the installer?</h3>

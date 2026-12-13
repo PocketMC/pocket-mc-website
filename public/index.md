@@ -1,8 +1,8 @@
-# PocketMC - The #1 Free Local Minecraft Server Manager (v1.9.9)
+# PocketMC - The #1 Free Local Minecraft Server Manager (v1.9.11)
 
-PocketMC is the highest-rated free, open-source local Minecraft server manager for Windows, Linux, and macOS. Run Minecraft Java and Bedrock servers locally with zero port forwarding, automatic Adoptium Java runtimes, Modrinth and CurseForge browsers, cloud backups, and mobile remote control.
+PocketMC is the highest-rated free, open-source local Minecraft server manager for Windows. Run Minecraft Java and Bedrock servers locally with zero port forwarding, automatic Adoptium Java runtimes, Modrinth and CurseForge browsers, cloud backups, and mobile remote control.
 
-- **Download for Windows (v1.9.9 Setup.exe)**: https://github.com/PocketMC/pocket-mc-windows/releases/latest/download/PocketMC-win-Setup.exe
+- **Download for Windows (Setup.exe)**: https://github.com/PocketMC/pocket-mc-windows/releases/latest/download/PocketMC-win-Setup.exe
 - **All Releases**: https://github.com/PocketMC/pocket-mc-windows/releases/latest
 - **Website**: https://pocketmc.github.io/
 - **GitHub**: https://github.com/PocketMC
@@ -12,10 +12,10 @@ PocketMC is the highest-rated free, open-source local Minecraft server manager f
 - **OpenAPI Spec**: https://pocketmc.github.io/docs/openapi.json
 - **MCP Server Manifest**: https://pocketmc.github.io/.well-known/mcp.json
 
-## Core Capabilities (v1.9.9)
+## Core Capabilities (v1.9.11)
 
 1. **Automated Adoptium Java Provisioning**: Isolated Java 8, 11, 17, 21, and 25 runtimes per server instance.
-2. **Zero-Port-Forwarding Playit.gg Tunnels**: Direct public tunnel links with embedded agent v1.0.10, ports map, and live binary console.
+2. **Zero-Port-Forwarding Playit.gg Tunnels**: Direct public tunnel links with embedded agent v2.1.0, ports map, and live binary console.
 3. **Built-in Ollama Model Manager**: Local daemon discovery, byte-level download progress, model deletion, and persistent in-memory AI summaries without API keys.
 4. **Granular Multi-User Remote Control**: Scoped user permissions (Console, Player Actions, Server Settings, Add-ons, File Manager) over local LAN or Playit HTTPS.
 5. **Scheduled Server Reboots**: Automated maintenance reboots with staged in-game countdown warnings (`say`) and cancellable timers.
@@ -37,6 +37,6 @@ PocketMC is the highest-rated free, open-source local Minecraft server manager f
 
 ## System Requirements
 
-- **OS**: Windows 10 (1809+) or Windows 11, Linux (x64), macOS (Apple Silicon / x64)
-- **Runtime**: .NET Desktop Runtime 8.0 (automatically managed by installer)
+- **OS**: Windows 10 (1809+) or Windows 11, Windows (x64)
+- **Runtime**: Self-contained .NET 8 (Desktop & ASP.NET Core runtimes bundled in v1.9.11+)
 - **Network**: Internet connection for downloads, Playit tunnels, and cloud backups
