@@ -119,28 +119,6 @@
 			<p>
 				PocketMC is made possible by community members who contribute code, testing, localization, and feedback.
 			</p>
-			<div class="contributors-grid">
-				<a
-					class="contributor-card"
-					href="https://github.com/veneito"
-					target="_blank"
-					rel="noopener noreferrer"
-				>
-					<img
-						class="contributor-avatar"
-						src="https://avatars.githubusercontent.com/u/67083470?v=4"
-						alt="veneito GitHub avatar"
-						width="44"
-						height="44"
-						loading="lazy"
-						decoding="async"
-					/>
-					<div class="contributor-meta">
-						<span class="contributor-name">veneito</span>
-						<span class="contributor-handle">@veneito · GitHub Contributor</span>
-					</div>
-				</a>
-			</div>
 		</article>
 	</div>
 </section>
@@ -154,63 +132,6 @@
 	.prose {
 		max-width: 720px;
 		margin: 0 auto;
-	}
-
-	.contributors-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-		gap: 12px;
-		margin-top: 4px;
-	}
-
-	.contributor-card {
-		display: flex;
-		align-items: center;
-		gap: 12px;
-		padding: 12px 14px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--card);
-		text-decoration: none;
-		transition:
-			border-color 0.16s ease,
-			background-color 0.16s ease;
-	}
-
-	.contributor-card:hover {
-		border-color: var(--faint);
-		background: var(--secondary);
-	}
-
-	.contributor-avatar {
-		width: 44px;
-		height: 44px;
-		border-radius: 50%;
-		border: 1px solid var(--line);
-		object-fit: cover;
-		flex-shrink: 0;
-	}
-
-	.contributor-meta {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-		min-width: 0;
-	}
-
-	.contributor-name {
-		font-size: 14.5px;
-		font-weight: 500;
-		color: var(--fg);
-	}
-
-	.contributor-handle {
-		font-family: var(--mono);
-		font-size: 12px;
-		color: var(--muted-fg);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
 	}
 
 	@media (max-width: 900px) {
