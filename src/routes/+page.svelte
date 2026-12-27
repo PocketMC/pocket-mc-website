@@ -4,6 +4,7 @@
 	import Hero from '$lib/components/Hero.svelte';
 	import Install from '$lib/components/Install.svelte';
 	import Preview from '$lib/components/Preview.svelte';
+	import Reviews from '$lib/components/Reviews.svelte';
 	import Softwares from '$lib/components/Softwares.svelte';
 
 	let { data } = $props();
@@ -37,3 +38,4 @@
 <About />
 <Softwares />
 <Comparison />
+<Reviews />

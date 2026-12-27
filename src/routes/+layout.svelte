@@ -4,6 +4,7 @@
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import { anchors } from '$lib/anchors';
+	import { ratingSummary } from '$lib/data/reviews';
 
 	import { page } from '$app/state';
 
@@ -90,8 +91,8 @@
 		},
 		aggregateRating: {
 			'@type': 'AggregateRating',
-			ratingValue: '4.9',
-			reviewCount: '154',
+			ratingValue: String(ratingSummary.average),
+			ratingCount: String(ratingSummary.totalVotes),
 			bestRating: '5',
 			worstRating: '1'
 		},
